@@ -384,6 +384,31 @@ html[data-theme=dark] .chip2{background:#24271F}html[data-theme=dark] .chip2.on{
 .lock-card h3{margin:8px 0 2px;color:#3F7F86;letter-spacing:1.4px}
 .lock-card p{font-size:12.5px;color:#8F8570;margin:0 0 14px;min-height:18px}
 html[data-theme=dark] .lock-card{background:#2A2D24}
+
+/* ===== FWD checklist ===== */
+.yg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.yt{border:2px solid #E4D9C3;background:#F4EEE1;color:#8F8570;border-radius:14px;padding:7px 0 6px;text-align:center;line-height:1.25;font-family:inherit}
+.yt b{display:block;font-size:12.5px}.yt small{display:block;font-size:10px;opacity:.9;margin-top:1px}
+.yt.paid{background:linear-gradient(160deg,#4E9A8C,#2F6F73);border-color:#2F6F73;color:#fff;box-shadow:0 4px 10px rgba(47,111,115,.35)}
+.yt.next{background:#FFF1D6;border-color:#E3A84B;color:#8A5A12;animation:ytp 2s infinite}
+.yt.late{background:#F6D5CC;border-color:#C9604A;color:#8A2F1F}
+@keyframes ytp{0%,100%{box-shadow:0 0 0 0 rgba(227,168,75,.55)}50%{box-shadow:0 0 0 5px rgba(227,168,75,0)}}
+.leg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:11px;color:var(--muted);margin:8px 0 2px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.sumbox{border-radius:20px;padding:13px 14px;margin-top:12px}
+.sumbox.s14{background:linear-gradient(135deg,#E3F1EE,#EEF4EA)}
+.sumbox.s24{background:linear-gradient(135deg,#FBEFD9,#F6E6C4)}
+.sum-h{font-size:12px;font-weight:800;color:var(--g1)}
+.sum-v{font-size:23px;font-weight:800;color:var(--g1);margin:4px 0}
+.sum-r{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);line-height:1.9}
+.sum-r b{color:var(--ink)}.sum-r b.gain{color:#2F7F63}
+.sa-note{font-size:11px;color:var(--muted);margin:14px 0 4px;line-height:1.6}
+html[data-theme=dark] .yt{background:#34382C;border-color:#4A4D40;color:#B8AE97}
+html[data-theme=dark] .yt.paid{background:linear-gradient(160deg,#4E9A8C,#2F6F73);border-color:#6FC1B3;color:#fff}
+html[data-theme=dark] .yt.next{background:#4A3A2C;border-color:#C79A55;color:#F0D6A8}
+html[data-theme=dark] .yt.late{background:#503029;border-color:#B5705A;color:#F0A592}
+html[data-theme=dark] .sumbox.s14{background:#2D3A36}html[data-theme=dark] .sumbox.s24{background:#3A3526}
+html[data-theme=dark] .sum-r b.gain{color:#8FD3B4}
 </style>
 </head>
 <div id="lock" class="lock hidden"><div class="lock-card">
@@ -458,19 +483,19 @@ document.addEventListener('DOMContentLoaded',function(){
   <section id="dashboardPage">
     <div class="dbg hidden" id="dbgErr"></div>
     <div class="card hero">
-      <div style="display:flex;justify-content:space-between"><div class="hero-label">👛 เงินคงเหลือทั้งหมด</div><span class="muted" id="todayText"></span></div>
-      <div class="hero-value" id="allBalance">กำลังโหลด...</div>
+      <div style="display:flex;justify-content:space-between"><div class="hero-label">💸 รายจ่ายเดือนที่เลือก</div><span class="muted" id="todayText"></span></div>
+      <div class="hero-value" id="heroMonth">กำลังโหลด...</div>
       <div class="hero-bottom">
-        <div class="pill in">🌱 รายรับสะสม<strong id="allIncome">฿0.00</strong></div>
-        <div class="pill out">🍰 รายจ่ายสะสม<strong id="allExpense">฿0.00</strong></div>
+        <div class="pill in">📅 วันนี้<strong id="pillToday">฿0.00</strong></div>
+        <div class="pill out">🧾 รายจ่ายสะสมทั้งหมด<strong id="pillAll">฿0.00</strong></div>
       </div>
     </div>
 
     <div class="section-head"><h2>🌼 สรุปประจำเดือน</h2><input class="month-picker" id="monthPicker" type="month" aria-label="เลือกเดือน"></div>
     <div class="grid3">
-      <div class="card stat"><div class="chip" style="background:var(--gs);color:var(--g2)">↓</div><div class="stat-label">รายรับ</div><div class="stat-value positive" id="monthIncome">฿0.00</div></div>
-      <div class="card stat"><div class="chip" style="background:#F8EBDD;color:var(--red)">↑</div><div class="stat-label">รายจ่าย</div><div class="stat-value negative" id="monthExpense">฿0.00</div></div>
-      <div class="card stat"><div class="chip" style="background:var(--cream);color:var(--brown)">＝</div><div class="stat-label">คงเหลือ</div><div class="stat-value" id="monthBalance">฿0.00</div></div>
+      <div class="card stat"><div class="chip" style="background:#F8EBDD;color:var(--red)">↑</div><div class="stat-label">รายจ่ายเดือนนี้</div><div class="stat-value negative" id="monthExpense">฿0.00</div></div>
+      <div class="card stat"><div class="chip" style="background:var(--gs);color:var(--g2)">☀</div><div class="stat-label">เฉลี่ยต่อวัน</div><div class="stat-value" id="monthAvg">฿0.00</div></div>
+      <div class="card stat"><div class="chip" style="background:var(--cream);color:var(--brown)">#</div><div class="stat-label">จำนวนรายการ</div><div class="stat-value" id="monthCount">0</div></div>
     </div>
 
     <div class="section-head"><h2>💡 วิเคราะห์เดือนนี้</h2><span class="muted" id="insMonth"></span></div>
@@ -496,6 +521,13 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="budget-alert" id="dailyMessage">วันนี้ยังอยู่ในงบ 🌿</div>
       </div>
       <img class="budget-pic" id="budgetPic" alt="">
+    </div>
+
+    <div class="section-head"><h2>🛍️ ช้อปปิ้งเดือนนี้</h2><span class="muted" id="shopLimit"></span></div>
+    <div class="card" id="shopCard">
+      <div class="in-top"><div><small>ใช้ไปแล้วในเดือนที่เลือก</small><div class="budget-number" id="shopSpent">฿0.00</div></div><div class="cd ok" id="shopBadge"></div></div>
+      <div class="bar" style="margin-top:12px;height:12px"><i id="shopFill"></i></div>
+      <div class="budget-meta" id="shopMsg"></div>
     </div>
 
     <div class="section-head"><h2>🐱 แมวให้กำลังใจ</h2><span class="muted" id="streakNum"></span></div>
@@ -586,26 +618,17 @@ document.addEventListener('DOMContentLoaded',function(){
       <div id="categoryChart" class="category-list"></div>
       <div id="categoryDetail" class="detail-panel hidden"></div>
     </div>
-  
-    <div class="section-head"><h2>📲 ติดตั้งลงหน้าจอโฮม</h2></div>
-    <details class="card tip"><summary>ดูวิธีเปิดแบบแอป</summary><div class="tip-body">
-      <b>iPhone (Safari)</b> แตะปุ่มแชร์ → "เพิ่มลงในหน้าจอโฮม"<br>
-      <b>Android (Chrome)</b> แตะ ⋮ → "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"</div></details>
   </section>
 
   <section id="addPage" class="hidden">
-    <div class="section-head" style="margin-top:62px"><h2>เพิ่มรายการใหม่</h2></div>
+    <div class="section-head" style="margin-top:62px"><h2>เพิ่มรายจ่าย</h2></div>
     <div class="card"><form id="entryForm">
-      <label for="type">ประเภทรายการ</label>
-      <select id="type"><option value="รายจ่าย">รายจ่าย</option><option value="รายรับ">รายรับ</option></select>
       <label for="amount">จำนวนเงิน (บาท)</label>
       <input id="amount" type="number" min="0.01" step="0.01" required placeholder="เช่น 250">
       <label for="date">วันที่</label><input id="date" type="date" required>
       <label>หมวดหมู่</label><div id="catChips" class="chips"></div><div class="muted" id="catNote" style="margin-top:6px"></div>
       <input id="customCat" class="hidden" placeholder="พิมพ์ชื่อหมวดหมู่เอง" style="margin-top:8px"><select id="category" class="hidden"></select>
       <label for="detail">รายละเอียด</label><input id="detail" placeholder="เช่น ซื้ออาหารกลางวัน">
-      <label for="payment">ช่องทางชำระเงิน</label>
-      <select id="payment"><option value="">ไม่ระบุ</option><option>เงินสด</option><option>โอนเงิน</option><option>บัตรเครดิต</option><option>บัตรเดบิต</option><option>E-Wallet</option></select>
       <label for="note">หมายเหตุ</label><input id="note" placeholder="เพิ่มเติม (ถ้ามี)">
       <button class="primary-btn" id="saveBtn" type="submit">บันทึกรายการ</button>
       <div class="message" id="formMessage"></div>
@@ -617,8 +640,6 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="card">
       <label for="searchInput" style="margin-top:0">ค้นหารายการ</label>
       <input id="searchInput" placeholder="ค้นหาหมวดหมู่หรือรายละเอียด...">
-      <label for="filterType">ประเภท</label>
-      <select id="filterType"><option value="">ทั้งหมด</option><option value="รายรับ">รายรับ</option><option value="รายจ่าย">รายจ่าย</option></select>
       <div id="historyList" style="margin-top:8px"></div>
     </div>
   </section>
@@ -646,7 +667,7 @@ let appData={transactions:[],categories:[],budgets:[],dailyBudget:200};
 const $=id=>document.getElementById(id);
 const money=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const CAT_COLORS=['#5F6F52','#C0946B','#A9B388','#A0937D','#47523E','#E0C79A','#B6C7AA','#6B6254'];
-const ICONS=[['ท่องเที่ยว','✈️'],['กาแฟ','☕'],['อาหาร','🍜'],['เดินทาง','🚗'],['ที่พัก','🏠'],['ชอปปิง','🛍️'],['สุขภาพ','💊'],['บิล','🧾'],['ครอบครัว','👨‍👩‍👧'],['บันเทิง','🎬'],['เงินเดือน','💼'],['เสริม','✨'],['โบนัส','🎁'],['ดอกเบี้ย','🏦']];
+const ICONS=[['ท่องเที่ยว','✈️'],['กาแฟ','☕'],['อาหาร','🍜'],['เดินทาง','🚗'],['ที่พัก','🏠'],['ชอปปิง','🛍️'],['ชอป','🛍️'],['ช้อป','🛍️'],['สุขภาพ','💊'],['บิล','🧾'],['ครอบครัว','👨‍👩‍👧'],['บันเทิง','🎬'],['เงินเดือน','💼'],['เสริม','✨'],['โบนัส','🎁'],['ดอกเบี้ย','🏦']];
 function catIcon(name,type){
   const f=ICONS.find(x=>String(name||'').includes(x[0]));
   return f?f[1]:(type==='รายรับ'?'💰':'🌿');
@@ -677,7 +698,7 @@ function loadData(){
   google.script.run
     .withSuccessHandler(data=>{
       appData=data||{transactions:[],categories:[],budgets:[],dailyBudget:200};
-      appData.transactions=Array.isArray(appData.transactions)?appData.transactions:[];
+      appData.transactions=(Array.isArray(appData.transactions)?appData.transactions:[]).filter(x=>x.type==='รายจ่าย');
       appData.categories=Array.isArray(appData.categories)?appData.categories:[];
       appData._loaded=true;
       try{updateCategories();renderDashboard();renderHistory();}catch(e){showGlobalErr('แสดงผลข้อมูล: '+(e&&e.message?e.message:e));}
@@ -690,20 +711,23 @@ function renderDashboard(){
   const rows=appData.transactions||[];
   const key=selectedMonth();
   const monthRows=rows.filter(x=>monthKey(x.date)===key);
-  const allIncome=sum(rows,'รายรับ'),allExpense=sum(rows,'รายจ่าย');
-  const mi=sum(monthRows,'รายรับ'),me=sum(monthRows,'รายจ่าย');
-  $('allBalance').textContent=money(allIncome-allExpense);
-  $('allIncome').textContent=money(allIncome);
-  $('allExpense').textContent=money(allExpense);
-  $('monthIncome').textContent=money(mi);
+  const allExpense=sum(rows,'รายจ่าย'),me=sum(monthRows,'รายจ่าย'),mi=0;
+  const todayStr=localDateString();
+  const todaySpent=sum(rows.filter(x=>String(x.date).slice(0,10)===todayStr),'รายจ่าย');
+  const ky=Number(key.slice(0,4)),km=Number(key.slice(5,7));
+  const daysN=key===monthKey(todayStr)?new Date().getDate():new Date(ky,km,0).getDate();
+  $('heroMonth').textContent=money(me);
+  $('pillToday').textContent=money(todaySpent);
+  $('pillAll').textContent=money(allExpense);
   $('monthExpense').textContent=money(me);
-  $('monthBalance').textContent=money(mi-me);
-  $('monthBalance').className='stat-value '+(mi-me>=0?'positive':'negative');
+  $('monthAvg').textContent=money(daysN>0?me/daysN:0);
+  $('monthCount').textContent=monthRows.length+' รายการ';
   $('todayText').textContent=formatThaiDate();
   $('categoryMonthLabel').textContent=new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'});
   const errs=[];
   const safe=(n,f)=>{try{f();}catch(e){errs.push(n+': '+(e&&e.message?e.message:e));}};
   safe('งบวันนี้',()=>renderDailyBudget(rows));
+  safe('ช้อปปิ้ง',()=>renderShop(monthRows));
   safe('แมวให้กำลังใจ',()=>renderCoach(rows));
   safe('กราฟ 6 เดือน',()=>renderMonthlyChart(rows));
   safe('กราฟหมวดหมู่',()=>renderCategoryChart(monthRows));
@@ -712,6 +736,21 @@ function renderDashboard(){
   bx.textContent=errs.length?'⚠️ บางส่วนแสดงผลไม่ได้ — '+errs.join(' | ')+' (ส่งข้อความนี้ให้ฉันได้เลย)':'';
 }
 
+const SHOP_BUDGET=2000; /* งบช้อปปิ้งต่อเดือน (บาท) — แก้ตัวเลขตรงนี้ได้ */
+const SHOP_RX=/ช[้็]?อป/;
+function renderShop(monthRows){
+  const spent=monthRows.filter(x=>x.type==='รายจ่าย'&&SHOP_RX.test(String(x.category||''))).reduce((t,x)=>t+Number(x.amount||0),0);
+  const left=SHOP_BUDGET-spent,pct=SHOP_BUDGET>0?spent/SHOP_BUDGET*100:0;
+  const over=spent>SHOP_BUDGET;
+  $('shopLimit').textContent='งบ '+money(SHOP_BUDGET)+'/เดือน';
+  $('shopSpent').textContent=money(spent);
+  const f=$('shopFill');f.style.width=Math.min(100,pct)+'%';
+  $('shopCard').querySelector('.bar').classList.toggle('neg',over);
+  const b=$('shopBadge');
+  b.className='cd '+(over?'late':pct>=80?'soon':'ok');
+  b.textContent=over?'เกิน '+money(spent-SHOP_BUDGET):'เหลือ '+money(left);
+  $('shopMsg').textContent=over?'ช้อปเกินงบเดือนนี้แล้ว 🛑 งดซื้อของที่ไม่จำเป็นนะ':pct>=80?'ใกล้เต็มงบแล้ว ใช้ได้อีก '+money(left)+' 🐾':'ยังอยู่ในงบ ใช้ไปแล้ว '+Math.round(pct)+'% ของงบ 🌿';
+}
 function renderDailyBudget(rows){
   const today=localDateString();
   const spent=sum(rows.filter(x=>String(x.date).slice(0,10)===today),'รายจ่าย');
@@ -803,7 +842,7 @@ function showCategoryDetail(name,rows){
     const row=document.createElement('div');row.className='entry';
     const info=document.createElement('div');info.className='einfo';
     const nm=document.createElement('div');nm.className='entry-name';nm.textContent=x.detail||x.category||'รายการใช้จ่าย';
-    const sub=document.createElement('div');sub.className='entry-sub';sub.textContent=(x.date||'')+(x.payment?' · '+x.payment:'')+(x.note?' · '+x.note:'');
+    const sub=document.createElement('div');sub.className='entry-sub';sub.textContent=(x.date||'')+(x.note?' · '+x.note:'');
     info.append(nm,sub);
     const amt=document.createElement('div');amt.className='entry-amount negative';amt.textContent='−'+money(x.amount);
     row.append(info,amt);panel.appendChild(row);
@@ -811,14 +850,15 @@ function showCategoryDetail(name,rows){
 }
 
 const DEFAULT_CATS={
-  'รายจ่าย':['อาหาร','เดินทาง','ที่พัก','ชอปปิง','สุขภาพ','บิล/ค่าสาธารณูปโภค','ครอบครัว','ความบันเทิง','ท่องเที่ยว','อื่น ๆ'],
+  'รายจ่าย':['อาหาร','เดินทาง','ที่พัก','ช้อปปิ้ง','สุขภาพ','บิล/ค่าสาธารณูปโภค','ครอบครัว','ความบันเทิง','ท่องเที่ยว','อื่น ๆ'],
   'รายรับ':['เงินเดือน','รายได้เสริม','โบนัส','ดอกเบี้ย','อื่น ๆ']
 };
 function updateCategories(){
-  const type=$('type').value,select=$('category'),chips=$('catChips');
+  const type='รายจ่าย',select=$('category'),chips=$('catChips');
   let list=(appData.categories||[]).filter(c=>c.type===type).map(c=>c.category);
   const fromSheet=list.length>0;
   if(!fromSheet)list=DEFAULT_CATS[type]||[];
+  if(!list.some(n=>SHOP_RX.test(n)))list=list.concat(['ช้อปปิ้ง']);
   $('catNote').textContent=(!fromSheet&&appData._loaded)?'ใช้หมวดหมู่เริ่มต้น (ในชีต Categories ยังไม่มีหมวดของประเภทนี้)':'';
   select.innerHTML='';chips.innerHTML='';$('customCat').classList.add('hidden');$('customCat').value='';
   const mark=b=>chips.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));
@@ -845,10 +885,10 @@ $('customCat').addEventListener('input',customApply);
 
 function renderHistory(){
   const host=$('historyList');host.innerHTML='';
-  const query=$('searchInput').value.trim().toLowerCase(),type=$('filterType').value;
+  const query=$('searchInput').value.trim().toLowerCase();
   const rows=(appData.transactions||[]).filter(x=>{
-    const text=[x.detail,x.category,x.note,x.payment].join(' ').toLowerCase();
-    return (!type||x.type===type)&&text.includes(query);
+    const text=[x.detail,x.category,x.note].join(' ').toLowerCase();
+    return text.includes(query);
   }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('recordCount').textContent=rows.length+' รายการ';
   if(!rows.length){host.innerHTML='<div class="empty">ไม่พบรายการที่ต้องการ</div>';return;}
@@ -858,7 +898,7 @@ function renderHistory(){
     const ico=document.createElement('div');ico.className='eico';ico.style.background=inc?'var(--gs)':'#F8EBDD';ico.textContent=catIcon(x.category,x.type);
     const info=document.createElement('div');info.className='einfo';
     const name=document.createElement('div');name.className='entry-name';name.textContent=x.detail||x.category;
-    const sub=document.createElement('div');sub.className='entry-sub';sub.textContent=(x.date||'')+' · '+(x.category||'')+(x.payment?' · '+x.payment:'');
+    const sub=document.createElement('div');sub.className='entry-sub';sub.textContent=(x.date||'')+' · '+(x.category||'');
     info.append(name,sub);
     const right=document.createElement('div');right.className='entry-right';
     const amt=document.createElement('div');amt.className='entry-amount '+(inc?'positive':'negative');amt.textContent=(inc?'+':'−')+money(x.amount);
@@ -877,19 +917,17 @@ function showPage(page){
   if(page==='history')renderHistory();
 }
 
-$('type').addEventListener('change',updateCategories);
 $('searchInput').addEventListener('input',renderHistory);
-$('filterType').addEventListener('change',renderHistory);
 $('monthPicker').addEventListener('change',renderDashboard);
 
 $('entryForm').addEventListener('submit',e=>{
   e.preventDefault();
   if(!$('category').value.trim()){alert('กรุณาเลือกหมวดหมู่');return;}
   const btn=$('saveBtn');const rect=btn.getBoundingClientRect();btn.disabled=true;btn.textContent='กำลังบันทึก...';
-  const data={type:$('type').value,amount:$('amount').value,date:$('date').value,category:$('category').value,detail:$('detail').value,payment:$('payment').value,note:$('note').value};
+  const data={type:'รายจ่าย',amount:$('amount').value,date:$('date').value,category:$('category').value,detail:$('detail').value,payment:'',note:$('note').value};
   google.script.run
     .withSuccessHandler(()=>{
-      $('entryForm').reset();$('date').value=localDateString();$('type').value='รายจ่าย';updateCategories();
+      $('entryForm').reset();$('date').value=localDateString();updateCategories();
       $('formMessage').textContent='บันทึกรายการเรียบร้อยแล้ว ✓';
       btn.disabled=false;btn.textContent='บันทึกรายการ';
       loadData();showPage('dashboard');burst(rect,data.type);
@@ -982,9 +1020,7 @@ function renderInsights(rows,key,mi,me){
     const avg=me/dayN,proj=avg*dim;
     $('fcVal').textContent=money(proj);
     $('fcMsg').textContent='คาดว่ารายจ่ายรวมทั้งเดือน · เฉลี่ย '+money(avg)+'/วัน · เหลืออีก '+(dim-dayN)+' วัน';
-    const left=mi-proj,el=$('fcLeft');
-    if(mi>0){el.textContent=(left>=0?'คาดว่าสิ้นเดือนเหลือ ':'คาดว่าจะเกินรายรับ ')+money(Math.abs(left));el.style.color=left>=0?'var(--g2)':'var(--red)';}
-    else{el.textContent='';}
+    $('fcLeft').textContent='';
   }
 }
 
@@ -1138,6 +1174,8 @@ function insCall(fn,arg,btn,celebrate){
     .withFailureHandler(e=>{showError(e);if(btn)btn.disabled=false;});
   run[fn](arg);
 }
+const FWD_CV=[21,238,602,933,1328,1629,1937,2254,2580,2915,3260,3614,3978,4352,4392,4432,4474,4516,4560,4605,4652,4700,4749,4800]; /* มูลค่าเวนคืน สิ้นปีกรมธรรม์ที่ 1-24 ต่อทุน 1,000 บาท (ตาราง FWD) */
+function insSA(){try{return Number(localStorage.getItem('plaFwdSA'))||0;}catch(e){return 0;}}
 function renderIns(){
   const body=$('insBody');body.innerHTML='';
   if(insErr){
@@ -1149,60 +1187,106 @@ function renderIns(){
   if(insState.config)Object.assign(INS,insState.config);
   $('insTitle').textContent='🛡️ ประกันชีวิต'+(INS.name?' '+INS.name:'');
   $('insHdr').textContent=INS.premium?('฿'+Number(INS.premium).toLocaleString('th-TH')+'/ปี · ทุก '+new Date(2000,INS.month,INS.day).toLocaleDateString('th-TH',{day:'numeric',month:'short'})):'';
-  const paid=Math.max(0,Math.min(INS.total,Number(insState.paidYears)||0));
+  const total=Number(INS.total)||14;
+  let sy=Number(INS.startYear)||2024;if(sy>2400)sy-=543;
+  const paid=Math.max(0,Math.min(total,Number(insState.paidYears)||0));
   const saved=Math.max(0,Number(insState.saved)||0);
-  const done=paid>=INS.total;
+  const prem=Number(INS.premium)||0;
+  const done=paid>=total;
+  const t0=new Date();t0.setHours(0,0,0,0);
+  const dueOf=i=>new Date(sy+i,INS.month,INS.day);
 
-  const pds=h('div','pds');
-  for(let i=0;i<INS.total;i++)pds.appendChild(h('span','pd'+(i<paid?' on':(i===paid?' next':''))));
-  const lastDate=thDate(new Date(INS.startYear+INS.total-1,INS.month,INS.day));
-
+  /* ---- ครบกำหนดครั้งถัดไป ---- */
+  const top=h('div','in-top'),left=document.createElement('div');
   if(done){
-    body.appendChild(h('div','in-date','ชำระครบ '+INS.total+' ปีแล้ว 🎉'));
-    body.appendChild(pds);
-    body.appendChild(h('div','in-sub','พริกแกงกับเสือตุยภูมิใจมาก!'));
+    const lab=document.createElement('small');lab.textContent='ชำระเบี้ยครบตามสัญญาแล้ว';
+    left.append(lab,h('div','in-date','🎉 ครบ '+total+' ปี'));
+    top.append(left,h('div','cd ok','ครบแล้ว'));
   }else{
-    const due=new Date(INS.startYear+paid,INS.month,INS.day);
-    const t0=new Date();t0.setHours(0,0,0,0);
-    const days=Math.round((due-t0)/86400000);
-    const top=h('div','in-top'),left=document.createElement('div');
+    const due=dueOf(paid),days=Math.round((due-t0)/86400000);
     const lab=document.createElement('small');lab.textContent='เบี้ยครั้งที่ '+(paid+1)+' · ครบกำหนด';
     left.append(lab,h('div','in-date',thDate(due)));
-    const cd=h('div','cd '+(days<0?'late':days<=30?'soon':'ok'),days<0?'เลยมา '+(-days)+' วัน':days===0?'วันนี้!':'อีก '+days+' วัน');
-    top.append(left,cd);body.appendChild(top);
+    top.append(left,h('div','cd '+(days<0?'late':days<=30?'soon':'ok'),days<0?'เลยมา '+(-days)+' วัน':days===0?'วันนี้!':'อีก '+days+' วัน'));
+  }
+  body.appendChild(top);
 
-    const pct=Math.min(100,saved/INS.premium*100),remain=Math.max(0,INS.premium-saved);
-    const bar=h('div','bar'),fill=document.createElement('i');fill.style.width=pct+'%';bar.appendChild(fill);
-    bar.style.marginTop='14px';body.appendChild(bar);
-    body.appendChild(h('div','in-sub','กันเงินไว้แล้ว '+money(saved)+' จาก '+money(INS.premium)));
+  /* ---- ความคืบหน้า + เช็กลิสต์รายปี ---- */
+  const pr=h('div','in-sub','จ่ายแล้ว '+paid+' / '+total+' ปี'+(prem?' · รวม '+money(prem*paid):''));
+  pr.style.cssText='font-weight:700;margin-top:12px';body.appendChild(pr);
+  const bar=h('div','bar'),fill=document.createElement('i');fill.style.width=(paid/total*100)+'%';bar.appendChild(fill);body.appendChild(bar);
+  const grid=h('div','yg');
+  for(let i=0;i<total;i++){
+    const late=i>=paid&&dueOf(i)<t0;
+    const st=i<paid?'paid':late?'late':i===paid?'next':'';
+    const b=h('button','yt'+(st?' '+st:''));b.type='button';
+    b.appendChild(h('b',null,(i<paid?'✓ ':'')+(sy+543+i)));
+    b.appendChild(h('small',null,'ครั้งที่ '+(i+1)));
+    b.onclick=()=>{
+      if(i<paid){
+        if(confirm('ยกเลิกการติ๊กจ่ายเบี้ยปี '+(sy+543+i)+' เป็นต้นไป (เหลือจ่ายแล้ว '+i+' ปี) ใช่ไหม?'))insCall('setInsurancePaidYears',i,b,false);
+      }else if(i===paid){
+        if(confirm('ยืนยันว่าจ่ายเบี้ยปี '+(sy+543+i)+' (ครั้งที่ '+(i+1)+') แล้วใช่ไหม?'))insCall('markInsurancePaid',undefined,b,true);
+      }else alert('ติ๊กตามลำดับปีนะ ต้องติ๊กปี '+(sy+543+paid)+' ก่อน');
+    };
+    grid.appendChild(b);
+  }
+  body.appendChild(grid);
+  const lg=h('div','leg');
+  [['#2F6F73','จ่ายแล้ว'],['#E3A84B','ถึงคิวจ่าย'],['#C9604A','เลยกำหนด'],['#E4D9C3','ยังไม่ถึง']].forEach(([c,t])=>{const s=document.createElement('span');const i=document.createElement('i');i.style.background=c;s.append(i,t);lg.appendChild(s);});
+  body.appendChild(lg);
+  body.appendChild(h('div','in-sub','แตะช่องปีเพื่อติ๊กว่าจ่ายแล้ว (แตะช่องที่จ่ายแล้วเพื่อย้อนกลับ)')).style.textAlign='center';
+
+  /* ---- กันเงินไว้จ่ายเบี้ย ---- */
+  if(!done){
+    const pct=Math.min(100,prem>0?saved/prem*100:0),remain=Math.max(0,prem-saved);
+    const bar2=h('div','bar'),f2=document.createElement('i');f2.style.width=pct+'%';bar2.appendChild(f2);bar2.style.marginTop='16px';body.appendChild(bar2);
+    body.appendChild(h('div','in-sub','กันเงินไว้สำหรับเบี้ยรอบถัดไปแล้ว '+money(saved)+' จาก '+money(prem)));
+    const days=Math.round((dueOf(paid)-t0)/86400000);
     let hint;
     if(remain<=0)hint='เก็บครบแล้ว พร้อมจ่ายเบี้ย 🎉';
-    else if(days>0){
-      const months=Math.max(1,days/30.44),weeks=Math.max(1,days/7);
-      hint='ควรกันเพิ่มเดือนละ ~'+money(Math.ceil(remain/months)).replace('.00','')+' (หรือสัปดาห์ละ ~'+money(Math.ceil(remain/weeks)).replace('.00','')+')';
-    }else hint='ยังขาดอีก '+money(remain)+' — ถึงกำหนดแล้ว';
+    else if(days>0){const mo=Math.max(1,days/30.44),wk=Math.max(1,days/7);hint='ควรกันเพิ่มเดือนละ ~'+money(Math.ceil(remain/mo)).replace('.00','')+' (หรือสัปดาห์ละ ~'+money(Math.ceil(remain/wk)).replace('.00','')+')';}
+    else hint='ยังขาดอีก '+money(remain)+' — ถึงกำหนดแล้ว';
     const hn=h('div','in-sub',hint);hn.style.fontWeight='700';body.appendChild(hn);
-
     const add=h('div','tk-add'),inp=document.createElement('input');
     inp.type='number';inp.step='0.01';inp.placeholder='กันเงินเพิ่ม (ถอนใส่ -)';
     const ab=h('button',null,'กันเงิน');
     ab.onclick=()=>{const v=Number(inp.value);if(!Number.isFinite(v)||v===0){inp.focus();return;}insCall('addInsuranceSaving',v,ab,v>0);};
     add.append(inp,ab);body.appendChild(add);
+  }
 
-    const pb=h('button','paid-btn','✓ จ่ายเบี้ยครั้งที่ '+(paid+1)+' แล้ว');
-    pb.onclick=()=>{
-      if(!confirm('ยืนยันว่าจ่ายเบี้ยครั้งที่ '+(paid+1)+' ('+thDate(due)+') แล้วใช่ไหม?'))return;
-      insCall('markInsurancePaid',undefined,pb,true);
-    };
-    body.appendChild(pb);
-    body.appendChild(pds);
-    body.appendChild(h('div','in-sub','จ่ายแล้ว '+paid+'/'+INS.total+' ปี · เหลืออีก '+(INS.total-paid)+' ครั้ง ('+money((INS.total-paid)*INS.premium).replace('.00','')+') · ครบสัญญา '+lastDate));
+  /* ---- สรุปเงินครบ 14 ปี / 24 ปี ---- */
+  const sa=insSA(),units=sa>0?sa/1000:1;
+  const cv14=FWD_CV[Math.min(total,24)-1]*units,cv24=FWD_CV[23]*units;
+  const paidAll=prem*total;
+  const fmt=n=>money(Math.round(n)).replace('.00','');
+  const pc=(v)=>paidAll>0?' ('+(v>=0?'+':'')+(v/paidAll*100).toFixed(1)+'%)':'';
+  const mk=(cls,head,val,rows)=>{
+    const bx=h('div','sumbox '+cls);bx.appendChild(h('div','sum-h',head));
+    bx.appendChild(h('div','sum-v',val));
+    rows.forEach(([a,b,g])=>{const r=h('div','sum-r');r.appendChild(h('span',null,a));r.appendChild(h('b',g?'gain':null,b));bx.appendChild(r);});
+    return bx;
+  };
+  const sh=h('div','sa-note','📊 สรุปเงินที่จะได้ (คำนวณจากตารางมูลค่ากรมธรรม์ FWD)');sh.style.cssText='font-weight:800;color:var(--g1);font-size:13px;margin-top:18px';body.appendChild(sh);
+  const y14=sy+543+total,y24=sy+543+24;
+  if(sa>0&&prem>0){
+    body.appendChild(mk('s14','🎯 ครบ '+total+' ปี (จ่ายเบี้ยครบ) · ประมาณ พ.ศ. '+y14,fmt(cv14),[
+      ['เบี้ยที่จ่ายรวม '+total+' ปี',fmt(paidAll)],
+      ['ผลตอบแทน/ดอกเบี้ยสะสม',(cv14-paidAll>=0?'+':'')+fmt(cv14-paidAll)+pc(cv14-paidAll),1]]));
+    body.appendChild(mk('s24','🏆 เก็บต่อจนครบ 24 ปี · ประมาณ พ.ศ. '+y24,fmt(cv24),[
+      ['เบี้ยที่จ่ายรวม (เท่าเดิม)',fmt(paidAll)],
+      ['ผลตอบแทน/ดอกเบี้ยสะสม',(cv24-paidAll>=0?'+':'')+fmt(cv24-paidAll)+pc(cv24-paidAll),1],
+      ['เพิ่มจากปีที่ '+total+' อีก','+'+fmt(cv24-cv14),1]]));
+  }else{
+    body.appendChild(mk('s14','🎯 ครบ '+total+' ปี · ต่อทุนประกัน 1,000 บาท',fmt(cv14),[]));
+    body.appendChild(mk('s24','🏆 ครบ 24 ปี · ต่อทุนประกัน 1,000 บาท',fmt(cv24),[]));
+    body.appendChild(h('div','sa-note','ใส่ทุนประกันของคุณด้านล่าง แล้วระบบจะคำนวณเป็นจำนวนเงินจริงพร้อมดอกเบี้ย'+(prem>0?'':' (และต้องตั้งค่าเบี้ยต่อปีไว้ใน Apps Script ด้วย)')));
   }
-  if(paid>0){
-    const u=h('button','undo','ย้อนกลับ (ถ้ากดจ่ายแล้วผิด)');
-    u.onclick=()=>{if(confirm('ย้อนจำนวนปีที่จ่ายแล้วเหลือ '+(paid-1)+' ปี ใช่ไหม?'))insCall('setInsurancePaidYears',paid-1,u,false);};
-    body.appendChild(u);
-  }
+  const sr=h('div','tk-add'),si=document.createElement('input');
+  si.type='number';si.placeholder='ทุนประกัน (บาท)';if(sa>0)si.value=sa;
+  const sb=h('button',null,'บันทึก');
+  sb.onclick=()=>{const v=Number(si.value);try{if(v>0)localStorage.setItem('plaFwdSA',String(v));else localStorage.removeItem('plaFwdSA');}catch(e){}renderIns();};
+  sr.append(si,sb);body.appendChild(sr);
+  body.appendChild(h('div','sa-note','ทุนประกัน = "จำนวนเงินเอาประกันภัย" ในกรมธรรม์ (เก็บไว้ในเครื่องนี้) ตัวเลขเป็นค่าประมาณจากตาราง ให้ยืนยันกับ FWD อีกครั้ง'));
 }
 
 </script>
